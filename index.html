@@ -124,6 +124,9 @@
       .demo { max-width: 260px; margin: 0 auto; }
     }
 
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
+    .badges .badge { margin-left: 0; }
+
     .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
     .skills .card { margin: 0; }
     .skills h3 { font-size: 15px; margin-bottom: 12px; }
@@ -209,19 +212,22 @@
       <article class="card">
         <div class="feature">
           <div>
-            <h3>Moonshot: Daily Baseball Trivia <span class="badge">Live</span></h3>
+            <h3>Moonshot: Daily Baseball Trivia</h3>
+            <div class="badges"><span class="badge">Live</span><span class="badge">Paying customers</span></div>
             <div class="meta">Personal project · Designer &amp; developer · Built with Claude Code · Nov 2026</div>
-            <p>A daily baseball trivia game in a pixel-art stadium. Each day brings four at-bats and a Rally Round, and rarer correct answers score bigger hits, from singles up to home runs.</p>
-            <p>I came up with the concept, designed the game and its scoring rules, and wrote some of the trivia questions. I set up the Firebase project and the custom domain and connected them to the game. I used Claude Code to write the code.</p>
+            <p>A daily baseball trivia game in a pixel-art stadium. Each day brings four at-bats and a Rally Round, and rarer correct answers score bigger hits, from singles up to home runs. It's free to play every day, and paying customers have unlocked Premium, a $1.99 one-time upgrade.</p>
+            <p>I came up with the concept, designed the game and its scoring rules, and wrote some of the trivia questions. I set up the Firebase project and the custom domain and connected them to the game. I also set up the Stripe account, pricing and payment webhook. I used Claude Code to write the code.</p>
             <ul>
               <li>Optional Google sign-in (Firebase Authentication) that syncs each player's results and streak across devices through Cloud Firestore</li>
-              <li>Anonymous daily score rankings, so players can see how they compare with everyone who played that day</li>
-              <li>Firestore security rules and a privacy page, with no analytics and no names or emails stored in the database</li>
+              <li>Premium purchases through Stripe Checkout: a Cloud Function verifies Stripe's signed webhook and unlocks Premium on the buyer's account automatically</li>
+              <li>Premium adds an archive of past games, endless practice, a stats page and a Locker of stadiums, uniforms and bats</li>
+              <li>Anonymous daily score rankings, plus seasonal stadiums for Thanksgiving and the holidays</li>
+              <li>Firestore security rules that keep each player's data private and upcoming puzzles locked until midnight, plus a detailed privacy page with no ads or third-party analytics</li>
               <li>Node.js scripts that build the site and schedule daily puzzles from the question bank so no question repeats</li>
               <li>Deployed on Firebase Hosting with a custom domain</li>
             </ul>
             <ul class="tags">
-              <li>JavaScript</li><li>HTML</li><li>CSS</li><li>Firebase</li><li>Firestore</li><li>Node.js</li><li>Claude Code</li>
+              <li>JavaScript</li><li>HTML</li><li>CSS</li><li>Firebase</li><li>Firestore</li><li>Cloud Functions</li><li>Stripe</li><li>Node.js</li><li>Claude Code</li>
             </ul>
             <p class="card-link"><a href="https://playmoonshot.app/" target="_blank" rel="noopener">Play it at playmoonshot.app →</a></p>
           </div>
